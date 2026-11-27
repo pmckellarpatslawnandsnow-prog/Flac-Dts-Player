@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">FLAC &amp; DTS Player</string>
+    <string name="channel_name">Playback</string>
+    <string name="nothing_playing">Nothing playing</string>
+    <string name="add_files">Add files</string>
+    <string name="empty_hint">Tap \"Add files\" to pick .flac or .dts files.\nYou can also open them from any file manager.</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="playing">Playing</string>
+    <string name="paused">Paused</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+    <string name="remove">Remove</string>
+</resources>
