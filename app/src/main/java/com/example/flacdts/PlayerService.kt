@@ -48,6 +48,7 @@ class PlayerService : Service() {
     private var currentFd: ParcelFileDescriptor? = null
     private var resumeOnFocusGain = false
     private var isForeground = false
+    private var ended = false
 
     val playlist = mutableListOf<Track>()
     var currentIndex = -1
@@ -83,6 +84,7 @@ class PlayerService : Service() {
             main.post {
                 when (event.type) {
                     MediaPlayer.Event.EndReached -> {
+                        ended = true
                         if (currentIndex < playlist.lastIndex) playIndex(currentIndex + 1)
                         else { abandonFocus(); refresh() }
                     }
@@ -173,6 +175,7 @@ class PlayerService : Service() {
         }
         player.media = media
         media.release() // player holds its own reference
+        ended = false
         if (requestFocus()) player.play()
         refresh()
     }
@@ -183,7 +186,7 @@ class PlayerService : Service() {
             currentIndex == -1 && playlist.isNotEmpty() -> playIndex(0)
             currentIndex != -1 -> {
                 // After a track ends libVLC sits in Ended; restart that track.
-                if (player.playerState == Media.State.Ended) playIndex(currentIndex)
+                if (ended) playIndex(currentIndex)
                 else if (requestFocus()) player.play()
             }
         }

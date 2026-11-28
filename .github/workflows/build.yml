@@ -22,7 +22,8 @@ jobs:
         if: failure()
         shell: bash
         run: |
-          msg=$(grep -E '^e: |error:|What went wrong|^> |Could not|FAILED|Caused by' build.log | head -40 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          errs=$( { grep -E '^e: ' build.log; sed -n '/What went wrong/,/^\* Try/p' build.log; } | grep -v '^> Task' | head -40)
+          msg=$(printf '%s\n' "$errs" | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
           echo "::error title=Gradle build failed::${msg}"
       - uses: actions/upload-artifact@v5
         with:
