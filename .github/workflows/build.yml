@@ -2,6 +2,8 @@ name: Build APK
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,3 +31,13 @@ jobs:
         with:
           name: FlacDtsPlayer-apk
           path: app/build/outputs/apk/release/*.apk
+      - name: Publish APK as the "latest" release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: FLAC & DTS Player (latest build)
+          body: Built from ${{ github.sha }}. Download app-release.apk and open it on your phone to install.
+          prerelease: false
+          make_latest: true
+          files: app/build/outputs/apk/release/app-release.apk
